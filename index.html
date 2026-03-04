@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8-Mart Prank - Telefon Friendly</title>
+<style>
+body{
+  margin:0;
+  font-family:sans-serif;
+  background:#ffe6f2;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+  text-align:center;
+}
+h1{
+  color:#ff1a75;
+  margin:10px;
+}
+.buttons{
+  margin-top:20px;
+  display:flex;
+  gap:20px;
+}
+button{
+  padding:12px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  color:white;
+  user-select:none;
+}
+#yes{ background:#ff4da6; }
+#no{ background:#ff1a75; position:relative; }
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#ff4da6;
+  color:white;
+  padding:10px 20px;
+  border-radius:10px;
+  z-index:1000;
+}
+.heart {
+  position: absolute;
+  font-size: 20px;
+  color: #ff1a75;
+  animation: fly 2s linear forwards;
+  pointer-events: none;
+}
+@keyframes fly {
+  0% {transform: translateY(0) scale(1); opacity:1;}
+  50% {transform: translateY(-100px) scale(1.5); opacity:0.8;}
+  100% {transform: translateY(-200px) scale(0.5); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<h1>8-Mart 🌸<br>Siz sovga berasizmi?</h1>
+<div class="buttons">
+  <button id="yes">Ha</button>
+  <button id="no">Yo‘q</button>
+</div>
+
+<div id="modal" style="display:none; background:white; padding:20px; border-radius:15px; margin-top:20px; width:80%; max-width:300px; text-align:center;">
+  <h3>To‘lovni tasdiqlaysizmi?</h3>
+  <p>Summa: 300 000 so‘m</p>
+  <button id="confirm" style="background:#00b33c; color:white; padding:10px 0; width:100%; border:none; border-radius:8px; margin-top:10px;">Tasdiqlash</button>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const modal = document.getElementById("modal");
+const confirm = document.getElementById("confirm");
+
+// Yo‘q tugma qochadi (touch-friendly)
+function moveNo(){
+  const maxX = window.innerWidth - noBtn.offsetWidth;
+  const maxY = window.innerHeight - noBtn.offsetHeight;
+  const randomX = Math.floor(Math.random()*maxX);
+  const randomY = Math.floor(Math.random()*maxY);
+  noBtn.style.position="absolute";
+  noBtn.style.left=randomX+"px";
+  noBtn.style.top=randomY+"px";
+}
+noBtn.addEventListener("click", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+// Ha bosilganda modal ko‘rsatish
+yesBtn.addEventListener("click", ()=>{
+  modal.style.display="block";
+});
+
+// Tasdiqlash bosilganda toast va yurakchalar
+confirm.addEventListener("click", ()=>{
+  modal.style.display="none";
+  showToast("To‘lov muvaffaqiyatli! 🎉 8‑Mart sovg‘asi qabul qilindi 😄");
+  launchHearts();
+});
+
+// Toast funksiyasi
+function showToast(msg){
+  const toast = document.createElement("div");
+  toast.className="toast";
+  toast.innerText=msg;
+  document.body.appendChild(toast);
+  setTimeout(()=>toast.remove(),3000);
+}
+
+// Yurakchalar
+function launchHearts(){
+  for(let i=0;i<30;i++){
+    const heart = document.createElement("div");
+    heart.className="heart";
+    heart.style.left = Math.random()*window.innerWidth + "px";
+    heart.style.fontSize = (15+Math.random()*25) + "px";
+    heart.innerHTML="❤️";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),2000);
+  }
+}
+</script>
+
+</body>
+</html>
